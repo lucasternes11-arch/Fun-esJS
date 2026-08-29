@@ -27,15 +27,36 @@ function definirSituacao(situacao) {
     turma.push(aluno)
 }
 
+function renderizarTabela(alunosFiltrados) {
+    const tbody = document.querySelector('#tblAlunos')
+    const filter = document.querySelector('#sltFiltro').value
+    
+    if (filter === 'Todos') { alunosFiltrados = turma } 
+    else if (filter === 'Aprovados') { alunosFiltrados = turma.filter(aluno => aluno.Situação === 'Aprovado') } 
+    else if (filter === 'Reprovados') { alunosFiltrados = turma.filter(aluno => aluno.Situação === 'Reprovado') } 
+    else if (filter === 'Recuperação') { alunosFiltrados = turma.filter(aluno => aluno.Situação === 'Recuperação') }
+
+    tbody.innerHTML = alunosFiltrados.map(({Nome, Nota1, Nota2, Média, Situação}) =>
+        `<tr>
+            <td>${Nome}</td>
+            <td>${Nota1}</td>
+            <td>${Nota2}</td>
+            <td>${Média}</td>
+            <td>${Situação}</td>
+        </tr>`
+    ).join('')
+}
+
 function cadastrarAluno() {
     const button = document.querySelector('#btnCadastrar')
+    const filtro = document.querySelector('#sltFiltro')
 
-    button.addEventListener('click', definirSituacao)
+    button.addEventListener('click', () => {
+        definirSituacao()
+        renderizarTabela()
+        })
 
+    filtro.addEventListener('change', renderizarTabela)
 }
 
 cadastrarAluno()
-
-function renderizarTabela() {
-    
-}
